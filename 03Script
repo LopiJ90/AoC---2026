@@ -1,0 +1,44 @@
+# -*- coding: utf-8 -*-
+"""
+Created on Sat Dec  5 15:47:42 2026
+
+@author: lopif
+"""
+
+import os
+
+import pandas as pd
+from tqdm import tqdm
+with open('03Input.txt', 'r') as file:
+    data = file.read()
+import numpy as np
+#%%
+
+formatted=np.array([list(i) for i in data.split('\n')])=='#'
+a,b=np.shape(formatted)
+#%%
+formatted=np.full((7,7),1)
+a,b=np.shape(formatted)
+
+#%%
+sq=0
+for i in tqdm(range(a)):
+    for j in range(b):
+        for k in range(1,min(a-i,b-j)):
+            sq+=formatted[i,j]*formatted[i,j+k]*formatted[i+k,j]*formatted[i+k,j+k]
+            #if formatted[i,j]*formatted[i,j+k]*formatted[i+k,j]*formatted[i+k,j+k] :print(i,j,k)
+#%%
+
+sq=0
+for i in tqdm(range(a)):
+    for j in range(b):
+        for k in range(a-i):
+            for l in range(1,b-j):
+                if (k+l)%2==0:
+                    try:
+                        s=round((k+l)/2)
+                        t=round((k-l)/2)
+                        if  i+t>=0 and j-t>=0 and i+s<a and j+s<b:
+                            sq+=formatted[i,j]*formatted[i+k,j+l]*formatted[i+t,j+s]*formatted[i+s,j-t]
+                            #if formatted[i,j]*formatted[i+k,j+l]*formatted[i+t,j+s]*formatted[i+s,j-t]:print(i,j, i+k,j+l)
+                    except:pass
