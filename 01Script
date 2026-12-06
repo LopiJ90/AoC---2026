@@ -1,0 +1,21 @@
+# -*- coding: utf-8 -*-
+"""
+Created on Tue Dec  1 10:16:42 2026
+
+@author: lopif
+"""
+
+import os
+
+import pandas as pd
+from tqdm import tqdm
+with open('01Input.txt', 'r') as file:
+    data = file.read()
+    
+    
+lines=pd.Series([i for i in data.split('\n')])
+
+vals=lines.value_counts()
+int(vals.index[0])*int(vals.index[1])*int(vals.index-2])
+
+int(vals.index[-3])*int(vals.index[-1])*int(vals.index[-2])
