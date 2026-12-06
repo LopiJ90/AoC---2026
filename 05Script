@@ -1,0 +1,70 @@
+# -*- coding: utf-8 -*-
+"""
+Created on Sat Dec  5 17:17:04 2026
+
+@author: lopif
+"""
+import pandas as pd
+from tqdm import tqdm
+
+inp='[*9] [bksp] [oct] [/2] [9] [0->1] [*7] [5] [1->9]'
+
+inp='[9] [*9] [/2] [1->9] [oct] [bksp]'
+data=[i[1:-1] for i in inp.split(' ')]
+
+import numpy as np
+import copy
+#%%
+
+data.append('')
+
+def update(n,op):
+    if op.startswith('*'):
+        return n*int(op[1])
+    elif op.startswith('/'):
+        return round(np.floor(n/int(op[1])))
+    elif len(op)==1:
+        return int(str(n)+op)
+    elif op[1:3]=='->':
+        return int(str(n).replace(op[0],op[3]))
+    elif op=='bksp':
+        s=str(n)
+        if len(s)>1:
+            return int(s[:-1])
+        else:
+            return 0
+    elif op=='oct':
+        return int(oct(n)[2:])
+    else:
+        return n
+        
+
+
+res=set()
+m=len(data)
+for i in range(m):
+    for j in range(m):
+        for k in range(m):
+            n=0
+            n1=update(n,data[i])
+            n2=update(n1,data[j])
+            n3=update(n2,data[k])
+            res.add(n3)
+            #print(n,data[i],n1,data[j],n2,data[k],n3)
+sum(res)
+#%%
+m=len(data)
+
+res=set()
+newres=set([0])
+while res!=newres:
+    res=copy.deepcopy(newres)
+    for i in res:
+        for j in range(m):
+            x=update(i,data[j])
+            if x<10000:
+                newres.add(x)
+    print(len(newres))
+
+sum(newres)
+    
