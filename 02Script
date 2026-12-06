@@ -1,0 +1,61 @@
+# -*- coding: utf-8 -*-
+"""
+Created on Wed Dec  2 16:19:24 2026
+
+@author: lopif
+"""
+
+import os
+
+import pandas as pd
+from tqdm import tqdm
+with open('02Input.txt', 'r') as file:
+    data = file.read()
+
+pos={'r':0,'o':1,'y':2,'g':3,'b':4,'v':5}
+#%%
+trial='vvvvvv'
+trial='r'+trial
+dist=0
+
+for i in tqdm(range(len(trial)-1)):
+    step=(pos[trial[i+1]]-pos[trial[i]])%6
+    if step==0: step=6
+    dist+=step
+    print(trial[i:i+2])
+    print(dist)
+#%%
+
+trial=data
+trial='r'+trial
+dist=0
+
+for i in tqdm(range(len(trial)-1)):
+    step=(pos[trial[i+1]]-pos[trial[i]])%6
+    if step==0: step=6
+    dist+=step
+    print(trial[i:i+2])
+    print(dist)
+#%%
+
+#%%
+trial=data
+order={'r':'rvbgyo','o':'orvbgy','y':'yorvbg','g':'gyorvb','b':'bgyorv','v':'vbgyor'}
+
+current='r'
+
+left={}
+for i in order.keys():
+    left[i]=trial.count(i)
+dist=0
+for i in range(len(trial)):
+    succ=order[current][0]
+    while left[succ]==0:
+        for i in order.keys():
+            order[i]=order[i].replace(succ,'')
+        succ=order[current][0]
+    step=(pos[succ]-pos[current])%6
+    if step==0: step=6
+    dist+=step
+    left[succ]-=1
+    current=succ
