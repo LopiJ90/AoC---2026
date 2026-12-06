@@ -1,0 +1,53 @@
+# -*- coding: utf-8 -*-
+"""
+Created on Sat Dec  5 16:57:47 2026
+
+@author: lopif
+"""
+
+import os
+
+import pandas as pd
+from tqdm import tqdm
+with open('04Input.txt', 'r') as file:
+    data = file.read()
+import numpy as np
+
+
+#%%
+lines=pd.Series([i for i in data.split('\n')])
+
+tot=0
+for x in tqdm(lines):
+    chunk_size=0
+    to_solve=True
+    while to_solve:
+        chunk_size+=1
+        to_solve=False
+        chunks=len(x)
+        ins=[ x[i:i+chunk_size] for i in range(0, chunks, chunk_size) ]
+        for j in range(chunk_size):
+            check=set([i[j] for i in ins[:-1]])
+            if len(ins[-1])>j:
+                check.add(ins[-1][j])
+            check=check.difference(set(['?']))
+            if len(check)>1:
+                to_solve=True
+                
+    tot+=chunk_size    
+#%%
+x="".join(lines)
+chunk_size=0
+to_solve=True
+while to_solve:
+    chunk_size+=1
+    to_solve=False
+    chunks=len(x)
+    ins=[ x[i:i+chunk_size] for i in range(0, chunks, chunk_size) ]
+    for j in range(chunk_size):
+        check=set([i[j] for i in ins[:-1]])
+        if len(ins[-1])>j:
+            check.add(ins[-1][j])
+        check=check.difference(set(['?']))
+        if len(check)>1:
+            to_solve=True
