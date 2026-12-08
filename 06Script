@@ -1,0 +1,49 @@
+Created on Sun Dec  6 11:20:19 2026
+
+@author: lopif
+"""
+
+import os
+import pandas as pd
+from tqdm import tqdm
+with open('06Input.txt', 'r') as file:
+    data = file.read()
+import numpy as np
+import networkx as nx
+
+lines=[i.split('-') for i in data.split('\n')]
+
+for i in lines:
+    i[1]=i[1].split(',')
+
+G=nx.Graph()
+
+for i in tqdm(lines):
+    for j,v in enumerate(i[1]):
+        G.add_edge(i[0],v)
+        
+ec=nx.eccentricity(G)
+rd=nx.radius(G)
+dm=nx.diameter(G)
+
+center=[v for v in ec.keys() if ec[v]==rd]
+corners=[v for v in ec.keys() if ec[v]==dm]
+#%%
+
+A=dict(nx.all_pairs_shortest_path_length(G))
+#%%
+#Quali sono i lati lo trovo a mano
+coord={}
+for v in G.nodes():
+    coord[v]=np.array([(A[v]['175']-A[v]['444'])/2,(A[v]['175']-A[v]['1258'])/2])
+    
+for v in G.nodes():
+    coord[v]=np.array([-coord[v][1]+40,-coord[v][0]+46])
+#%%
+
+coord['2']-coord['1']
+coord['3']-coord['2']
+
+    
+#%%
+coord['2026']
